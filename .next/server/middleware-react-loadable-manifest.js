@@ -1,0 +1,1 @@
+self.__REACT_LOADABLE_MANIFEST='{"lib/api/site-api.ts -> @/lib/supabase/client":{"id":970,"files":["static/chunks/44530001.96037cbec55b7780.js","static/chunks/455.ce22da43debfffad.js","static/chunks/970.dfe09205fdf735ba.js"]}}';
