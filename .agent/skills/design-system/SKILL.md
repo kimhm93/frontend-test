@@ -1,33 +1,44 @@
 ---
 name: design-system
-description: Use when changing shadcn/ui components, Tailwind CSS tokens, shared visual components, or styling rules in this project.
+description: frontend-test 프로젝트의 디자인 시스템 규칙입니다. 이 프로젝트에서 페이지, 공통 레이아웃, 내비게이션, 섹션, 다크 모드, 반응형 화면, 재사용 컴포넌트를 만들거나 수정할 때 사용합니다.
 ---
 
-# Design System Skill
+# 디자인 시스템
 
-## Objective
+`app/**` 페이지나 `components/common/**` 공통 화면 요소를 변경하기 전에 이 규칙을 확인합니다.
 
-shadcn/ui와 Tailwind CSS 기반 디자인 시스템을 일관되게 유지한다.
+## 핵심 레이아웃 규칙
 
-## Scope
+- 페이지는 먼저 공통 셸로 구성하고, 페이지별 내용만 전달합니다.
+- 페이지 배경은 전체 폭을 채웁니다. 주요 영역은 바깥쪽 `w-full` 띠로 만들고, 실제 내용만 `max-w-7xl mx-auto px-5 md:px-8`로 제한합니다.
+- 헤더나 히어로 섹션 아래의 본문 영역은 남은 화면 높이를 채워야 합니다. 공통 페이지 셸은 `flex min-h-screen flex-col`을 사용하고, 본문 래퍼는 `w-full flex-1`을 사용합니다.
+- 내용이 짧은 페이지에서도 푸터 위에 어색한 빈 공간을 남기지 않습니다. 본문 영역은 늘어나고 푸터는 그 아래에 붙습니다.
+- 격자 레이아웃의 주요 콘텐츠 열에는 `min-w-0`을 사용해 표, 폼, 긴 한글 문장이 가로 넘침을 만들지 않게 합니다.
+- `h-fit`은 사이드바나 작은 패널에만 사용하고, 전체 본문 영역에는 사용하지 않습니다.
 
-- `components/ui/`
-- `components/common/`
-- `app/globals.css`
-- `tailwind.config.ts`
-- `components.json`
+## 건설기계 사이트 시각 규칙
 
-## Constraints
+- 기본 파랑은 `#2F7DDE`, 활성/진한 파랑은 `#0B5FA5`, 로고와 강조 노랑은 `#FFE500`을 사용합니다.
+- 다크 모드 배경은 `#08111F`, 떠 있는 어두운 표면은 `#111C2E`, 다크 모드 링크와 포커스 파랑은 `#67A8FF`을 사용합니다.
+- 산업형 분위기는 실용적으로 유지합니다. 강한 파랑 내비게이션, 실제 장비 이미지, 흰색 또는 어두운 표면의 정보 패널, 얇은 표 선, 명확한 전화/문의 영역을 우선합니다.
+- 메뉴 아래 서브페이지 타이틀 섹션은 배경 이미지를 쓰지 않고 단색 배경을 사용합니다. 기본은 `#0B5FA5`, 다크 모드는 `#0B1626`이며, 제목은 흰색, 보조 라벨은 `#FFE500`으로 처리합니다.
+- 메인 페이지 첫 홍보 섹션처럼 이미지 전환이 필요한 영역은 `swiper` 라이브러리를 사용합니다. 홍보 이미지는 실제 장비와 현장성이 드러나는 이미지를 쓰고, 어두운 오버레이 위에 흰색 제목과 노랑 라벨을 배치합니다.
+- 네이버 지도는 `react-naver-maps`를 사용하는 공통 컴포넌트 `components/common/naver-location-map.tsx`의 `NaverMapView`로 재사용합니다. 페이지별 위치 목록, 중심 좌표, 높이, 줌만 props로 전달하고 지도 로딩/환경변수 처리는 컴포넌트 안에서 처리합니다.
+- 네이버 지도 Client ID는 공개 가능한 값이므로 `next.config.mjs`의 `env.NEXT_PUBLIC_NAVER_MAP_CLIENT_ID`에서 기본값을 보장합니다. 서버 API key는 `NAVER_MAP_API_KEY`로 분리해 클라이언트 코드와 `next.config.mjs`에 넣지 않습니다.
+- 카드와 버튼은 주로 `rounded-md` 또는 `rounded-lg`를 사용합니다. 작은 배지가 아니라면 지나치게 둥근 형태를 피합니다.
 
-- shadcn/ui 기반 원자 컴포넌트는 `components/ui`에 둔다.
-- 여러 화면에서 재사용되는 조합 컴포넌트는 `components/common`에 둔다.
-- 색상, radius, 공통 토큰은 `app/globals.css`와 `tailwind.config.ts`에서 관리한다.
-- Tailwind breakpoint는 기본값이어도 `tailwind.config.ts`에 명시된 값을 기준으로 사용한다.
-- Tailwind가 클래스를 감지해야 하는 새 계층을 만들면 `tailwind.config.ts`의 `content`에 추가한다.
-- CSS 전역 변경은 최소화하고, 가능한 컴포넌트 클래스 조합으로 해결한다.
+## 내비게이션과 페이지 구조
 
-## Checklist
+- 로고는 `/`로 이동합니다.
+- 주 메뉴 순서는 회사소개, 사업안내, 온라인상담, 중고매매, 포토갤러리입니다.
+- 회사소개는 하위 페이지로 인사말 `/company/greeting`, 오시는길 `/company/location`을 가집니다.
+- 서브페이지는 특별한 이유가 없으면 `components/common/construction-site.tsx`의 `SubpageShell`을 사용합니다.
+- 서브페이지 본문은 `SectionHeading`으로 시작해 제목과 설명 구조를 일관되게 유지합니다.
 
-- `@tailwind`, `@layer`, `@apply`는 Tailwind 전용 문법이므로 제거하지 않는다.
-- `npm run lint`
-- `npm run build`
+## 확인 목록
+
+- 공통 레이아웃이나 라우트 구조를 바꾼 뒤 `npm run build`를 실행합니다.
+- 브라우저에서 내용이 짧은 서브페이지와 내용이 많은 페이지를 각각 하나 이상 확인합니다.
+- 본문 영역이 전체 폭을 채우고, 히어로와 푸터 사이의 남은 높이를 채우는지 확인합니다.
+- 짧은 페이지에서 본문 아래나 푸터 위에 어색한 빈 공간이 없는지 확인합니다.
+- 라이트 모드와 다크 모드에서 글자, 테두리, 표면 색이 모두 읽기 쉬운지 확인합니다.

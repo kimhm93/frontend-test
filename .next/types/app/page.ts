@@ -1,4 +1,4 @@
-// File: /Users/mongtak/Desktop/project/ai-test/test-2/app/page.tsx
+// File: /Users/mongtak/Desktop/project/ai-test/frontend-test/app/page.tsx
 import * as entry from '../../../app/page.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 
